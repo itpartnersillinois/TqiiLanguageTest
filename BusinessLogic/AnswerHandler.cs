@@ -80,7 +80,7 @@ namespace TqiiLanguageTest.BusinessLogic {
             answer.DateTimeTextAnswered = DateTime.Now;
             answer.ReviewerNotes = "";
             answer.DateTimeEnd = DateTime.Now;
-            _ = await _context.SaveChangesAsync();
+            _context.SaveChanges();
             return string.Empty;
         }
 
@@ -95,7 +95,7 @@ namespace TqiiLanguageTest.BusinessLogic {
             answer.Recording = recording;
             answer.DateTimeEnd = DateTime.Now;
             answer.ReviewerNotes = "";
-            _ = await _context.SaveChangesAsync();
+            _context.SaveChanges();
             return string.Empty;
         }
 
@@ -113,7 +113,7 @@ namespace TqiiLanguageTest.BusinessLogic {
             if (finishQuestion) {
                 answer.DateTimeEnd = DateTime.Now;
             }
-            _ = await _context.SaveChangesAsync();
+            _context.SaveChanges();
             return string.Empty;
         }
     }

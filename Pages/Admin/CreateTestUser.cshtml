@@ -8,6 +8,10 @@
 
 <h1>Create Test User</h1>
 
+@if (Model.Error != "") {
+    <p style="font-weight: bold; color: darkred;">@Model.Error</p>
+}
+
 <p>For email, you may add multiple emails separated by a comma (",").</p>
 <div class="row">
     <div class="col-md-4">

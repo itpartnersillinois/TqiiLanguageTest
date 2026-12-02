@@ -45,14 +45,8 @@ else
 }
 
 
-@if (Model.Question.IsIntroduction)
-{
-    <p><a class="il-button" id="continue_link">Continue</a></p>
-}
-else
-{
-    <a style="display: none;" id="continue_link">Continue</a>
-}
+<a style="display: none;" id="continue_link">Continue</a>
+
 
 @section Scripts {
     <script src="~/js/question.js?cache=22" asp-append-version="true"></script>

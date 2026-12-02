@@ -68,21 +68,36 @@ window.addEventListener("DOMContentLoaded", (event) => {
             }
             let continueSubmission = true;
             if (document.getElementsByName('a1').length > 0) {
-                answerText1.value = document.querySelector('input[name="a1"]:checked').value;
-                if (answerText1.value == '') {
+                if (document.querySelector('input[name="a1"]:checked') == null) {
                     continueSubmission = false;
+                    answerText1.value = '';
+                } else {
+                    answerText1.value = document.querySelector('input[name="a1"]:checked').value;
+                    if (answerText1.value == '') {
+                        continueSubmission = false;
+                    }
                 }
             }
             if (document.getElementsByName('a2').length > 0) {
-                answerText2.value = document.querySelector('input[name="a2"]:checked').value;
-                if (answerText2.value == '') {
+                if (document.querySelector('input[name="a2"]:checked') == null) {
                     continueSubmission = false;
+                    answerText2.value = '';
+                } else {
+                    answerText2.value = document.querySelector('input[name="a2"]:checked').value;
+                    if (answerText2.value == '') {
+                        continueSubmission = false;
+                    }
                 }
             }
             if (document.getElementsByName('a3').length > 0) {
-                answerText3.value = document.querySelector('input[name="a3"]:checked').value;
-                if (answerText3.value == '') {
+                if (document.querySelector('input[name="a3"]:checked') == null) {
                     continueSubmission = false;
+                    answerText3.value = '';
+                } else {
+                    answerText3.value = document.querySelector('input[name="a3"]:checked').value;
+                    if (answerText3.value == '') {
+                        continueSubmission = false;
+                    }
                 }
             }
             if (continueSubmission) {
