@@ -19,6 +19,10 @@ namespace TqiiLanguageTest.Pages.Admin {
         }
 
         [BindProperty]
+        public string Error { get; set; } = default!;
+
+
+        [BindProperty]
         public int? TestId2 { get; set; } = default!;
 
         [BindProperty]
@@ -52,6 +56,11 @@ namespace TqiiLanguageTest.Pages.Admin {
             if (_context.TestUsers == null || TestUser == null || string.IsNullOrWhiteSpace(TestUser.Email)) {
                 return RedirectToPage("./Index");
             }
+            if (TestUser.DateTimeExpired <= TestUser.DateTimeScheduled) {
+                Error = "The expired date cannot be before the scheduled date";
+                return Page();
+            }
+            Error = "";
             if (TestUser.Email.Contains(',')) {
                 var emailArray = TestUser.Email.Split(',');
                 foreach (var email in emailArray) {
