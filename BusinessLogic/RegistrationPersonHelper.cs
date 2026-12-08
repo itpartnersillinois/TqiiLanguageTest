@@ -104,7 +104,7 @@ namespace TqiiLanguageTest.BusinessLogic {
 
         public async Task<string> SavePerson(RegistrationPerson person, string email) {
             person.Email = email;
-            if (string.IsNullOrWhiteSpace(person.FirstName) || string.IsNullOrWhiteSpace(person.LastName) || string.IsNullOrWhiteSpace(person.Country) || string.IsNullOrWhiteSpace(person.State) || string.IsNullOrWhiteSpace(person.NativeLanguage)) {
+            if (string.IsNullOrWhiteSpace(person.FirstName) || string.IsNullOrWhiteSpace(person.LastName) || string.IsNullOrWhiteSpace(person.Iein) || string.IsNullOrWhiteSpace(person.NativeLanguage)) {
                 return "Please fill in all required fields.";
             }
             person.FirstName ??= "";
