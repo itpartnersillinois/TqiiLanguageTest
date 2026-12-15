@@ -56,7 +56,6 @@ namespace TqiiLanguageTest.BusinessLogic {
             var oldItem = _context.RegistrationTestPeople?.SingleOrDefault(c => c.RegistrationTestId == testId && c.RegistrationCohortPersonId == cohortPersonId);
             if (oldItem != null) {
                 _context.RegistrationTestPeople?.Remove(oldItem);
-                _ = await _context.SaveChangesAsync();
             }
             var item = new RegistrationTestPerson {
                 RegistrationTestId = testId,
