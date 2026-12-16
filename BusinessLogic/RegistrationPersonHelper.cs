@@ -53,6 +53,10 @@ namespace TqiiLanguageTest.BusinessLogic {
         }
 
         public async Task<int> AssignPersonToTest(int? testId, int cohortPersonId, bool isExempt, string language) {
+            var oldItem = _context.RegistrationTestPeople?.SingleOrDefault(c => c.RegistrationTestId == testId && c.RegistrationCohortPersonId == cohortPersonId);
+            if (oldItem != null) {
+                _context.RegistrationTestPeople?.Remove(oldItem);
+            }
             var item = new RegistrationTestPerson {
                 RegistrationTestId = testId,
                 RegistrationCohortPersonId = cohortPersonId,
